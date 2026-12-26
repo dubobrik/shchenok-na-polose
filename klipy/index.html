@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>«Щенок на ничейной полосе» — выбор клипов A/B</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#2b323d; --text:#eef0f4; --muted:#9aa6b2; --accent:#f0883e; --ok:#2f7d43; --ok-b:#57c271; }
+  * { box-sizing:border-box; }
+  body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); margin:0; padding:20px 16px 80px; line-height:1.45; }
+  .wrap { max-width:960px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 8px; }
+  .lead { color:var(--muted); margin:0 0 18px; font-size:15px; }
+  .back { display:inline-block; color:#f8d2a9; text-decoration:none; margin-bottom:12px; font-size:14px; }
+  h2 { font-size:18px; margin:28px 0 6px; border-top:1px solid var(--border); padding-top:18px; }
+  .sov { color:#f0be6a; margin:0 0 12px; font-size:14px; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; }
+  figure { margin:0; flex:1 1 280px; max-width:440px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:10px; }
+  video { width:100%; border-radius:10px; background:#000; max-height:600px; display:block; }
+  figcaption { margin:0 0 8px; color:#cbd2df; font-size:14px; font-weight:600; }
+  .pick { margin-top:10px; width:100%; padding:12px; border-radius:10px; border:1px solid #3a4150; background:#1e222b; color:var(--text); font-size:16px; cursor:pointer; }
+  .pick.on { background:var(--ok); border-color:var(--ok-b); font-weight:700; }
+  .bar { position:sticky; bottom:10px; background:#0d1117f0; border:1px solid var(--border); padding:12px 14px; border-radius:12px; margin-top:26px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; backdrop-filter:blur(8px); }
+  .bar code { flex:1; color:#7fd88f; font-size:14px; min-width:180px; }
+  .bar button { padding:11px 18px; border-radius:10px; border:0; background:var(--accent); color:#111; font-weight:700; font-size:15px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Назад к героям и сценарию</a>
+  <h1>«Щенок на ничейной полосе» — выбор клипов</h1>
+  <p class="lead">Готовы все 14 клипов (для 1–13 оба варианта A/B, для 14 — вариант B). Нажимай «Беру» под понравившимся видео, внизу соберётся строка выбора, жми «Скопировать выбор» и вставь в чат.</p>
+
+  <div id="list"></div>
+
+  <div class="bar">
+    <code id="out">ничего не выбрано</code>
+    <button id="copy">Скопировать выбор</button>
+  </div>
+</div>
+<script>
+const CLIPS = [
+  [1, "Хук: рыжий комочек на синем снегу", ["A","B"], "1A: 10 с · 1B: 8 с. Проверь, где взгляд и поджатая лапка щенка живее."],
+  [2, "Заметил Иван", ["A","B"], "Оба по 10 с. Закадровый голос наложим при монтаже."],
+  [3, "Заметил Михайло", ["A","B"], "3A: 6 с · 3B: 8.1 с. Проверь пар из кружки и мягкость взгляда."],
+  [4, "Безоружный шаг Ивана", ["A","B"], "4A: 8 с · 4B: 10 с. Смотри, как естественно убирает хлеб в карман."],
+  [5, "Навстречу по разные стороны", ["A","B"], "5A: 8 с · 5B: 10.1 с. Общий план, оба идут к щенку."],
+  [6, "Встреча у щенка", ["A","B"], "Оба варианта произнесли точно: «Живой… Замёрз совсем». Выбирай по мимике и паузе."],
+  [7, "Укутать в шарф (песня-связка)", ["A","B"], "Оба варианта спели точно: «Человек собаке друг… Это знают все вокруг…». Выбирай, где красивее поют и нежнее с шарфом."],
+  [8, "Хлеб и тёплый пар (песня)", ["A","B"], "Оба варианта спели точно: «Он не лает, не кусается… На прохожих не бросается…». Выбирай по эмоциям и живости щенка."],
+  [9, "Ветер и тишина", ["A","B"], "9A: 10 с · 9B: 5 с. Для короткого драматичного перебива хорошо подойдёт 9B (или обрежем 9A)."],
+  [10, "Кому забрать щенка?", ["A","B"], "Оба варианта сказали точно: «Бери… согреешь». Выбирай по взгляду и кивку."],
+  [11, "Щенок не выбирает сторону", ["A","B"], "Оба ~8 с. Смотри, где прыжок за шарфом и смех ребят естественнее."],
+  [12, "Следы на снегу", ["A","B"], "Оба по 10 с. Проверь, чтобы надпись «МИР» не искажалась."],
+  [13, "Финал в блиндаже (напев)", ["A","B"], "13A: 10 с · 13B: 8 с. Послушай тихий напев и свечу."],
+  [14, "Финальная точка «МИР»", ["B"], "Вариант 14B (10.1 с) проверен: надпись «МИР» чёткая, красивый луч солнца и снежинки. Сюда ляжет финальный голос и титр."]
+];
+
+const KEY = "shchenok-vybor";
+let s = JSON.parse(localStorage.getItem(KEY) || "{}");
+const list = document.getElementById("list");
+list.innerHTML = CLIPS.map(([n, title, vs, note]) => {
+  const figs = vs.map(v => `<figure><figcaption>Вариант ${v}</figcaption><video src="k${n}-${v}.mp4" controls playsinline preload="metadata"></video><button class="pick" data-n="${n}" data-v="${v}">Беру ${n}${v}</button></figure>`).join("");
+  return `<section><h2>Клип ${n} · ${title}</h2><p class="sov">${note}</p><div class="row">${figs}</div></section>`;
+}).join("");
+
+function draw() {
+  document.querySelectorAll(".pick").forEach(b => b.classList.toggle("on", s[b.dataset.n] === b.dataset.v));
+  const t = Object.keys(s).sort((a,b) => a-b).map(n => n + s[n]).join(", ");
+  document.getElementById("out").textContent = t || "ничего не выбрано";
+}
+document.querySelectorAll(".pick").forEach(b => b.onclick = () => {
+  s[b.dataset.n] = b.dataset.v;
+  localStorage.setItem(KEY, JSON.stringify(s));
+  draw();
+});
+document.getElementById("copy").onclick = () => {
+  const t = "Щенок на ничейной полосе, выбор: " + document.getElementById("out").textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
+    .then(() => alert("Скопировано: " + t), () => prompt("Скопируй вручную:", t));
+};
+draw();
+</script>
+</body>
+</html>
